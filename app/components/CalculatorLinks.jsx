@@ -1,62 +1,83 @@
 "use client";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Calculator } from "lucide-react";
+import { Calculator, MessageCircle } from "lucide-react";
 
-const calculators = [
-  {
-    name: "Solar Subsidy Calculator",
-    description: "Estimate your government subsidy in seconds.",
-    link: "#",
-  },
-  {
-    name: "ROI Estimator",
-    description: "Calculate your solar investment returns.",
-    link: "#",
-  },
-  {
-    name: "Unit Cost Calculator",
-    description: "Know exact cost per unit of solar energy.",
-    link: "#",
-  },
-  {
-    name: "Panel Requirement Calculator",
-    description: "Check how many panels you need for your setup.",
-    link: "#",
-  },
-];
-
-export default function CalculatorLinks() {
+export default function CalculatorCTASection() {
   return (
-    <section id="calculators" className="py-20 bg-gray-900">
-      <div className="max-w-7xl mx-auto px-5 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-yellow-400 mb-8">
-          Our Solar Calculators
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {calculators.map((calc, index) => (
-            <motion.div
-              key={calc.name}
-              className="bg-black/80 rounded-xl p-6 flex flex-col items-center text-center hover:shadow-lg hover:scale-105 transition-transform duration-300"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.2, duration: 0.6 }}
-            >
-              <Calculator className="text-yellow-400 mb-4 w-12 h-12" />
-              <h3 className="text-xl font-semibold text-white mb-2">
-                {calc.name}
-              </h3>
-              <p className="text-gray-300 text-sm">{calc.description}</p>
-              <Link
-                href={calc.link}
-                className="mt-4 px-4 py-2 bg-yellow-400 text-black rounded-lg hover:bg-yellow-500 transition-colors duration-200"
-              >
-                Use Now
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+    <section
+      id="calculators"
+      className="relative py-24 bg-gradient-to-b from-white to-blue-50 overflow-hidden"
+    >
+      {/* Floating Gradient Blurs */}
+      <motion.div
+        className="absolute w-[300px] h-[300px] bg-blue-200/40 rounded-full blur-3xl top-[-100px] left-[-100px]"
+        animate={{ x: [0, 40, 0], y: [0, 30, 0] }}
+        transition={{ duration: 10, repeat: Infinity, repeatType: "mirror" }}
+      />
+      <motion.div
+        className="absolute w-[250px] h-[250px] bg-blue-400/30 rounded-full blur-3xl bottom-[-80px] right-[-80px]"
+        animate={{ x: [0, -50, 0], y: [0, -40, 0] }}
+        transition={{ duration: 12, repeat: Infinity, repeatType: "mirror" }}
+      />
+
+      {/* Main Content */}
+      <div className="relative max-w-5xl mx-auto px-6 text-center">
+        {/* Heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-4xl md:text-5xl font-extrabold text-blue-900 mb-5 leading-tight"
+        >
+          Smarter Solar Calculations, Simplified for You
+        </motion.h2>
+
+        {/* Subtext */}
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-blue-700 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed"
+        >
+          Access powerful solar calculators to estimate your panel needs, ROI, and government subsidies — 
+          or talk directly with our solar expert for personalized guidance.
+        </motion.p>
+
+        {/* CTA Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          viewport={{ once: true }}
+          className="flex flex-col sm:flex-row justify-center gap-4"
+        >
+          {/* Calculator Button */}
+          <Link
+            href="/calculators"
+            className="group px-7 py-3.5 bg-blue-600 text-white font-semibold rounded-xl 
+              flex items-center justify-center gap-2 shadow-lg hover:shadow-blue-500/30 
+              hover:bg-blue-700 transition-all duration-300"
+          >
+            <Calculator className="w-5 h-5 group-hover:rotate-6 transition-transform" />
+            Explore Calculators
+          </Link>
+
+          {/* WhatsApp Button */}
+          <a
+            href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20discuss%20solar%20installation%20and%20calculations."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group px-7 py-3.5 border-2 border-blue-600 text-blue-700 font-semibold rounded-xl 
+              flex items-center justify-center gap-2 hover:bg-blue-600 hover:text-white 
+              hover:shadow-blue-500/20 transition-all duration-300"
+          >
+            <MessageCircle className="w-5 h-5 group-hover:scale-110 transition-transform" />
+            Chat with Expert
+          </a>
+        </motion.div>
       </div>
     </section>
   );
