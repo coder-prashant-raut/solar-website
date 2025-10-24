@@ -5,6 +5,7 @@ import CalculatorLinks from "./components/CalculatorLinks";
 import UpdatesSection from "./components/UpdatesSection";
 import BlogSection from "./components/BlogSection";
 import ProductSection from "./components/ProductsSection";
+import FreeConsulation from "./components/FreeConsultation"
 import Footer from "./components/Footer";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         <CalculatorLinks />
         <UpdatesSection />
         <ProductSection />
+        <FreeConsulation/>
         <BlogSection />
         <Footer />
       </main>
